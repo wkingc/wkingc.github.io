@@ -1,6 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.kingcopeland.com/</loc>
+    <loc>https://kingcopeland.com/</loc>
+  </url>
+  <url>
+    <loc>https://kingcopeland.com/mathematics-of-nn/mathematics_of_nn.pdf</loc>
+  </url>
+  <url>
+    <loc>https://kingcopeland.com/what-is-ai/what_is_ai.pdf</loc>
+  </url>
+  <url>
+    <loc>https://kingcopeland.com/two-arm-parallel-ame/two_arm_parallel_ame.pdf</loc>
+  </url>
+  <url>
+    <loc>https://kingcopeland.com/pca-with-application/</loc>
+  </url>
+  <url>
+    <loc>https://kingcopeland.com/improper-payments-dgp-py/</loc>
+  </url>
+  <url>
+    <loc>https://kingcopeland.com/truncated-gamma-rvs-py/</loc>
+  </url>
+  <url>
+    <loc>https://kingcopeland.com/fam450-corrected-py/</loc>
+  </url>
+  <url>
+    <loc>https://kingcopeland.com/weighme-py/</loc>
+  </url>
+  <url>
+    <loc>https://kingcopeland.com/two-arm-parallel-ame-time/</loc>
+  </url>
+  <url>
+    <loc>https://kingcopeland.com/regression-output-in-r/</loc>
+  </url>
+  <url>
+    <loc>https://kingcopeland.com/redcap-to-r-data-set/</loc>
+  </url>
+  <url>
+    <loc>https://kingcopeland.com/general-linear-hypothesis-r/</loc>
+  </url>
+  <url>
+    <loc>https://kingcopeland.com/data-summaries-r/</loc>
+  </url>
+  <url>
+    <loc>https://kingcopeland.com/export-r-to-spss-with-variable-labels/</loc>
+  </url>
+  <url>
+    <loc>https://kingcopeland.com/creating-an-analytic-data-set-r/</loc>
+  </url>
+  <url>
+    <loc>https://kingcopeland.com/aesthetic-pca-biplot-r/</loc>
   </url>
 </urlset>
