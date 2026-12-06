@@ -1,0 +1,11 @@
+{
+  "name": "kingcopeland.com",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13-bookworm",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {
+      "label": "Site preview"
+    }
+  },
+  "postStartCommand": "nohup python3 -m http.server 8000 --bind 127.0.0.1 </dev/null >/tmp/kingcopeland-site-preview.log 2>&1 &"
+}
