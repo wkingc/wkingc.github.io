@@ -36,7 +36,7 @@ summary::-webkit-details-marker { display: none; }
 summary::after { content: ' ▾'; color: #aebbc6; }
 details { position: relative; }
 a:hover, summary:hover, button:hover, details[open] summary { background: #383e44; }
-#links [aria-current], details:has([aria-current]) summary, strong { color: #94e5d7; }
+#links [aria-current], strong { color: #94e5d7; }
 details > div {
   position: absolute;
   top: calc(100% + 6px);
