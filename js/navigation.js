@@ -33,6 +33,22 @@
   const button = root.querySelector('button');
   const list = root.querySelector('#links');
   const path = url => url.pathname.replace(/\/(index\.html)?$/, '');
+  function markExternal(link) {
+    const url = new URL(link.href);
+    if (!['http:', 'https:'].includes(url.protocol) ||
+        url.origin === home.origin || url.origin === 'https://kingcopeland.com') return;
+
+    link.target = '_blank';
+    link.relList.add('noopener');
+    link.title = 'Opens in a new tab';
+    link.setAttribute('aria-label', link.textContent.trim() + ' (opens in a new tab)');
+    link.insertAdjacentHTML('beforeend', `
+      <svg aria-hidden="true" width=".8em" height=".8em" viewBox="0 0 16 16"
+           fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <path d="M3 13L13 3M4 3H13V12"/>
+      </svg>`);
+  }
+
   function copyLink(item) {
     const a = document.createElement('a');
     const url = new URL(item.getAttribute('href'), home);
@@ -42,6 +58,7 @@
     }
     a.href = url;
     a.textContent = item.textContent;
+    markExternal(a);
     if (url.origin === home.origin && path(url) === path(location)) {
       a.setAttribute('aria-current', 'page');
     }
@@ -80,6 +97,7 @@
     list.append(panel);
   }
   list.append(...links.map(copyLink));
+  if (header) document.querySelectorAll('main a[href]').forEach(markExternal);
 
   function collapse() {
     closePanels();
