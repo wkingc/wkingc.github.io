@@ -97,7 +97,7 @@
     list.append(panel);
   }
   list.append(...links.map(copyLink));
-  if (header) document.querySelectorAll('main a[href]').forEach(markExternal);
+  document.querySelectorAll('main[data-external-links] a[href]').forEach(markExternal);
 
   function collapse() {
     closePanels();
