@@ -1,9 +1,16 @@
 {
   "name": "kingcopeland.com",
   "image": "mcr.microsoft.com/devcontainers/python:3.13-bookworm",
+  "mounts": [
+    "source=wkingc-codex,target=/home/vscode/.codex,type=volume"
+  ],
+  "postCreateCommand": "sudo chown vscode:vscode /home/vscode/.codex && chmod 700 /home/vscode/.codex",
   "customizations": {
     "vscode": {
-      "extensions": ["openai.chatgpt"]
+      "settings": {
+        "livePreview.openPreviewTarget": "Embedded Preview"
+      },
+      "extensions": ["openai.chatgpt", "ms-vscode.live-server"]
     }
   },
   "forwardPorts": [8000],
