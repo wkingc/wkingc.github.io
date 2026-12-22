@@ -2,21 +2,41 @@
 
 ## How I can help
 
-* Study Design
-  * Sampling
-  * Estimation
-  * Inference
+**Research & Study Design**
 
-* Machine Learing
-  * Supervised and Unsupervised
-  * Predictive Modeling
-  * Large Language Models
+How do you arrive at a reliable answer?
 
-* Interactive Web Applications
-  * Customer applications
-  * Containerized Web Applications
+I’ll design statistically sound studies that answer meaningful questions and produce defensible conclusions.
 
-## Case Studies
+_Example case study:_ Estimating Population Characteristics Using Stratified Random Sampling
+
+**Statistical Analysis & Modeling**
+
+What is your data really telling you?
+
+I’ll uncover relationships, quantify uncertainty, and evaluate whether your conclusions are supported by the evidence.
+
+_Example case study:_ Evaluating Treatment Effects Using Observational Data
+
+**Machine Learning & AI**
+
+How can artificial intelligence help you make better decisions?
+
+I’ll develop and validate machine learning models and large language model (LLM) solutions that uncover patterns, generate predictions, extract insights, and automate complex tasks.
+
+_Example case study:_ Predicting Customer Churn Using Machine Learning
+
+**Analytical Tools & Applications**
+
+How can you make analytics more accessible and efficient?
+
+I’ll transform complex analytical processes into intuitive applications, interactive dashboards, and reproducible workflows.
+
+_Example case study:_ Building an Interactive Statistical Sampling Application
+
+## Testimonials
+
+* Donny, Jenny
 
 ## Marketing Myself
 
@@ -36,7 +56,6 @@
 * About me
   * As an autistic mathematical statistician, I bring a distinctly systematic and detail-oriented approach to solving complex analytical problems. My cognitive style lends itself to identifying patterns, examining assumptions, developing structured methodologies, and pursuing precision.
   * I value methodological rigor, reproducibility, intellectual honesty, and transparency. My goal is not simply to produce results, but to produce results that can be understood, verified, and defended.
-
 
 | Cognitive characteristic | Client benefit |
 | ----- | ----- |
