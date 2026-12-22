@@ -5,7 +5,7 @@
   if (!header) {
     const fallback = document.createElement('a');
     fallback.href = home;
-    fallback.textContent = 'Wade K. Copeland';
+    fallback.textContent = 'Wade K. Copeland, M.S.';
     const host = document.createElement('header');
     host.id = 'site-header';
     host.append(fallback);

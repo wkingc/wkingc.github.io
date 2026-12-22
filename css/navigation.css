@@ -39,3 +39,6 @@ a:hover, button:hover { background: #383e44; }
   #links { display: block; width: 100%; }
   button[aria-expanded=false] + #links { display: none; }
 }
+@media (max-width: 420px) {
+  nav > a { font-size: clamp(15px, 4.7vw, 21px); }
+}
