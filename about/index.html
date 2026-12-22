@@ -8,54 +8,164 @@
   <link rel="canonical" href="https://kingcopeland.com/about/">
   <link rel="icon" href="/favicon.png">
   <script defer src="/js/navigation.js"></script>
-  <style>
-    body { margin: 0; background: #333; color: #f8fafc; font: 1.125rem/1.65 system-ui, sans-serif; }
-    main { max-width: 66ch; margin: auto; padding: clamp(2rem, 6vw, 4rem) 1.25rem; }
-    .portrait { float: right; width: 32%; height: auto; margin: 0 0 1rem 1.75rem; }
-    @media (max-width: 38rem) {
-      .portrait { display: block; float: none; width: min(48%, 11rem); margin: 0 auto 1.25rem; }
-      h1 { text-align: center; }
-    }
-    h1, h2 { line-height: 1.2; color: white; }
-    h1 { font-size: clamp(2.25rem, 5vw, 3.25rem); letter-spacing: -.035em; margin: 0 0 1rem; }
-    h2 { font-size: 1.45rem; margin: 1.6em 0 .5em; }
-    p { margin: 0 0 1em; }
-    a { color: #94e5d7; text-underline-offset: .18em; }
-    a:hover { color: white; }
-    footer { border-top: 1px solid #666; padding-top: 1.25rem; margin-top: 2rem; }
-    footer h2 { margin-top: 0; }
-    footer nav a { white-space: nowrap; }
-  </style>
+  <link rel="stylesheet" href="/css/consulting.css">
+  <link rel="stylesheet" href="/css/about.css">
 </head>
 <body>
   <main data-external-links>
-    <img class="portrait" src="wade.png" width="1122" height="1402"
-         alt="Pixel art of Wade K. Copeland as a wizard in blue and gold, holding a glowing book and crystal staff.">
-    <h1>About Me</h1>
-    <p>I'm Wade K. Copeland, a mathematical statistician and data scientist with a background in biostatistics, statistical programming, and federal oversight.</p>
+    <section class="hero">
+      <div class="wrap intro">
+        <div>
+          <h1>About Me</h1>
+          <p>I'm a mathematical statistician and data scientist with a background in biostatistics, statistical programming, and federal oversight.</p>
+          <p>I have always been fascinated by mathematics, particularly its application to real-world problems. What drew me to statistics was the opportunity to use mathematics to answer questions in the presence of uncertainty. Programming allows me to explore those questions, experiment with ideas, and translate mathematical theory into practical solutions.</p>
+          <p>I enjoy understanding not only whether a method works, but why it works, under what conditions it works, and where it breaks down.</p>
+        </div>
+        <img class="portrait" src="wade.png" width="1122" height="1402"
+             alt="Pixel art of Wade K. Copeland as a wizard in blue and gold, holding a glowing book and crystal staff.">
+      </div>
+    </section>
 
-    <p>I have always enjoyed mathematics, particularly its application to real-world problems. What drew me to statistics was the opportunity to use mathematics to answer questions in the presence of uncertainty. Programming gives me the tools to explore those questions, test ideas, and develop practical solutions.</p>
+    <section class="wrap bio">
+      <h2>How I Think</h2>
+      <p>As an autistic mathematical statistician, I bring a distinctly systematic and detail-oriented approach to solving complex analytical problems.</p>
+      <p>I naturally gravitate toward patterns, logical structures, and underlying mechanisms. I enjoy decomposing complex problems into their constituent parts, examining assumptions, and developing structured, mathematically sound solutions.</p>
+      <p>My cognitive style shapes both how I experience the world and how I approach my work.</p>
 
-    <h2>Professional Background</h2>
-    <p>I earned my bachelor's degree in mathematics and my master's degree in statistics from the University of Idaho.</p>
+      <dl class="traits">
+        <div>
+          <dt>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/>
+              <path d="M12 8v4M5 16v-2q0-2 2-2h10q2 0 2 2v2"/>
+            </svg>
+            Systematizing
+          </dt>
+          <dd>Breaking complex problems into structured, logically consistent solutions.</dd>
+        </div>
+        <div>
+          <dt>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/>
+            </svg>
+            Attention to Detail
+          </dt>
+          <dd>Identifying subtle errors, inconsistencies, and overlooked assumptions.</dd>
+        </div>
+        <div>
+          <dt>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="4"/>
+            </svg>
+            Monotropic Focus
+          </dt>
+          <dd>Engaging deeply with complex analytical problems over sustained periods.</dd>
+        </div>
+        <div>
+          <dt>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 2l5 8H7z"/><circle cx="6" cy="18" r="4"/><rect x="14" y="14" width="8" height="8" rx="1"/>
+            </svg>
+            Pattern Recognition
+          </dt>
+          <dd>Identifying underlying structures and meaningful relationships within data.</dd>
+        </div>
+        <div>
+          <dt>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <g transform="rotate(45 12 12)">
+                <rect x="1" y="7" width="22" height="10" rx="2"/><path d="M6 7v3m4-3v5m4-5v3m4-3v5"/>
+              </g>
+            </svg>
+            Precision
+          </dt>
+          <dd>Valuing mathematical accuracy, clearly defined assumptions, and unambiguous methodologies.</dd>
+        </div>
+      </dl>
+    </section>
 
-    <p>I began my career in biomedical research at the Fred Hutchinson Cancer Research Center, where I worked on projects ranging from public health surveys to genome-wide studies. I later joined Washington State University, where I collaborated with community health researchers on the statistical analysis of randomized clinical trials.</p>
+    <section class="wrap bio">
+      <h2>My Analytical Philosophy</h2>
+      <p>I believe good statistical analysis is about more than producing numbers, fitting models, or generating predictions. It requires intellectual curiosity, methodological discipline, and an honest acknowledgment of uncertainty.</p>
+      <p>My work is guided by four fundamental principles:</p>
 
-    <p>Today, I work as a mathematical statistician at the Department of Defense Office of Inspector General. My work supports audits, evaluations, and criminal investigations through statistical sampling, estimation, data analysis, and the development of analytical tools.</p>
+      <dl class="principles">
+        <div>
+          <dt>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M19 6V3H5l7 9-7 9h14v-3"/>
+            </svg>
+            Rigor
+          </dt>
+          <dd>Methods should be grounded in sound mathematical and statistical principles.</dd>
+        </div>
+        <div>
+          <dt>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 11a9 9 0 0 1 16-5l1 1m0-5v5h-5M21 13a9 9 0 0 1-16 5l-1-1m0 5v-5h5"/>
+            </svg>
+            Reproducibility
+          </dt>
+          <dd>Results should be independently verifiable through documented methods and code.</dd>
+        </div>
+        <div>
+          <dt>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M1 12Q12-5 23 12Q12 29 1 12Z"/><circle cx="12" cy="12" r="3.5"/>
+            </svg>
+            Transparency
+          </dt>
+          <dd>Assumptions, limitations, and analytical decisions should be explicitly communicated.</dd>
+        </div>
+        <div>
+          <dt>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 2v19m-5 0h10M2 6h5l5-2 5 2h5M5 6l-3 9q3 3 6 0L5 6m14 0-3 9q3 3 6 0Z"/>
+            </svg>
+            Intellectual Honesty
+          </dt>
+          <dd>Conclusions should reflect the evidence, not the desired outcome.</dd>
+        </div>
+      </dl>
 
-    <h2>About This Website</h2>
-    <p>I created this website as a place to share my work, document what I learn, and explore topics that interest me.</p>
+      <p>My goal is not simply to produce results, but to produce results that can be understood, verified, and defended.</p>
+    </section>
 
-    <p>Much of what I write focuses on statistics, mathematics, and programming in R and Python. I particularly enjoy using simulation to explore the behavior of statistical methods and develop a deeper understanding of the theory behind them.</p>
+    <section class="wrap bio">
+      <h2>Professional Background</h2>
+      <p>I earned my bachelor's degree in mathematics and my master's degree in statistics from the University of Idaho.</p>
 
-    <p>Some of my projects are directly related to my professional interests, such as <a href="https://kingcopeland.com/improper-payments-dgp-py/">simulating improper payments in Python</a>. Others are considerably more personal, such as <a href="https://kingcopeland.com/weighme-py/">How I Overfit My Waistline in Python</a>.</p>
+      <ol class="timeline">
+        <li>
+          <strong>University of Idaho</strong>
+          <p>B.S. in Mathematics · M.S. in Statistics</p>
+          <p>Developed my foundation in mathematical theory, statistical methodology, and quantitative problem-solving.</p>
+        </li>
+        <li>
+          <strong>Fred Hutchinson Cancer Research Center</strong>
+          <p>Began my professional career in biomedical research, contributing to projects ranging from public health surveys to genome-wide studies.</p>
+        </li>
+        <li>
+          <strong>Washington State University</strong>
+          <p>Collaborated with community health researchers on the statistical analysis of randomized clinical trials.</p>
+        </li>
+        <li>
+          <strong>Department of Defense Office of Inspector General</strong>
+          <p>Currently work as a mathematical statistician, supporting audits, evaluations, and criminal investigations through statistical sampling, estimation, data analysis, and the development of analytical tools.</p>
+        </li>
+      </ol>
 
-    <h2>Beyond Statistics</h2>
-    <p>Outside of work, I enjoy spending time with my wife and our dog, playing video games, studying the Bible, and baking bread.</p>
+      <p>My career has given me the opportunity to apply statistical methods across a diverse range of disciplines, from biomedical research to federal oversight.</p>
+    </section>
 
-    <p>Occasionally, my interests overlap. My <a href="https://github.com/wkingc/bakers-math">Baker's Math</a> project is what happens when a statistician develops a bread-baking hobby.</p>
+    <section class="wrap bio">
+      <h2>Beyond Statistics</h2>
+      <p>Outside of work, I enjoy spending time with my wife and our dog, playing video games, studying the Bible, and baking bread.</p>
 
-    <footer>
+      <p>Occasionally, my interests overlap. My <a href="https://github.com/wkingc/bakers-math">Baker's Math</a> project is what happens when a statistician develops a bread-baking hobby.</p>
+    </section>
+
+    <footer class="wrap bio">
       <h2>Get in Touch</h2>
       <p>If you have questions about my work, are interested in collaborating, or would simply like to talk statistics, feel free to reach out at <a href="mailto:wade@kingcopeland.com">wade@kingcopeland.com</a>.</p>
 

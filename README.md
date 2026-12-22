@@ -30,6 +30,6 @@ Add this line once in the HTML head of each tutorial or presentation on kingcope
 <script defer src="https://kingcopeland.com/js/navigation.js"></script>
 ```
 
-The script loads its stylesheet automatically. Keep the profile links in the homepage header and add new links to the relevant list in index.html. The script reads those lists by their data-section attributes. Register any new section names in the groups object in js/navigation.js.
+The script loads its stylesheet automatically. Edit the homepage header in index.html to update the shared navigation. The first link is the site name and home link. The remaining links appear in the menu.
 
 For local testing on the same server, use /js/navigation.js. Check full-screen slide layouts separately since the header adds height above the content.

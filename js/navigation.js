@@ -65,42 +65,10 @@
     return a;
   }
   nav.prepend(copyLink(links.shift()));
-  const groups = {
-    Tutorials: ['Python', 'R'],
-    Presentations: ['Presentations'],
-    Projects: ['Projects', 'Python Packages', 'Bread Formulas']
-  };
-  function closePanels(except) {
-    for (const panel of list.querySelectorAll('details[open]')) {
-      if (panel !== except) panel.open = false;
-    }
-  }
-  for (const [title, sections] of Object.entries(groups)) {
-    const panel = document.createElement('details');
-    const summary = document.createElement('summary');
-    summary.textContent = title;
-    const menu = document.createElement('div');
-    for (const name of sections) {
-      const section = source.querySelector(`[data-section="${name}"]`);
-      if (!section) continue;
-      if (sections.length > 1) {
-        const label = document.createElement('strong');
-        label.textContent = name;
-        menu.append(label);
-      }
-      menu.append(...Array.from(section.querySelectorAll('a'), copyLink));
-    }
-    panel.append(summary, menu);
-    panel.ontoggle = () => {
-      if (panel.open) closePanels(panel);
-    };
-    list.append(panel);
-  }
   list.append(...links.map(copyLink));
   document.querySelectorAll('main[data-external-links] a[href]').forEach(markExternal);
 
   function collapse() {
-    closePanels();
     button.setAttribute('aria-expanded', 'false');
   }
   button.onclick = () => {
@@ -112,15 +80,10 @@
   });
   document.addEventListener('focusin', event => {
     if (event.target !== host) collapse();
-    else closePanels(root.activeElement?.closest('details'));
   });
   nav.onkeydown = event => {
     if (event.key !== 'Escape') return;
-    const panel = list.querySelector('details[open]');
-    if (panel) {
-      panel.open = false;
-      panel.querySelector('summary').focus();
-    } else if (button.offsetWidth) {
+    if (button.offsetWidth) {
       collapse();
       button.focus();
     }

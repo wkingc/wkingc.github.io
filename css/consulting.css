@@ -5,7 +5,7 @@ body {
   font: 1.08rem/1.6 system-ui, sans-serif;
 }
 .wrap { width: min(1140px, 90%); margin: auto; }
-#site-header, .hero { background: #102f32; color: #faf9f3; }
+#site-header, .hero, #contact { background: #102f32; color: #faf9f3; }
 #site-header { border-color: #345457; }
 #site-header > nav a { color: inherit; margin: .6em; }
 .intro, .columns { display: grid; gap: 4%; }
@@ -32,14 +32,25 @@ a:hover { color: #963c16; }
 }
 .button span { font-size: 1.5rem; line-height: 1; }
 .button:hover { background: white; }
-.services, #contact { padding: 3.5rem 0; border-bottom: 1px solid #bacac4; }
+.services { padding: 3.5rem 0; border-bottom: 1px solid #bacac4; }
 h2 { font-size: clamp(2rem, 4vw, 3rem); }
-.columns { grid-template-columns: repeat(3, 1fr); margin-top: 2rem; }
+.columns { grid-template-columns: repeat(2, 1fr); row-gap: 2.5rem; margin-top: 2rem; }
 article { display: flex; flex-direction: column; border-top: 2px solid #267968; padding-top: 1.25rem; }
 h3 { margin: 0; font-size: 1.35rem; letter-spacing: -.025em; }
-article a { margin-top: auto; font-size: 1rem; }
-article p, #contact p { color: #405457; max-width: 60ch; }
-.library { padding: 2rem 0 4rem; }
+article .example { margin: auto 0 0; font-size: 1rem; color: #006554; }
+article p { color: #405457; max-width: 60ch; }
+.library { padding: 2rem 0; }
+#contact { text-align: center; padding: clamp(3rem, 6vw, 6rem) 0; }
+#contact p { max-width: 55ch; margin: 1.25rem auto 2rem; color: #d3e3df; }
+#contact .email {
+  display: block;
+  width: fit-content;
+  margin: 1rem auto 0;
+  color: #d3e3df;
+  font-size: 1rem;
+  font-weight: 400;
+}
+#contact .email:hover { color: #93f2d1; }
 summary { cursor: pointer; font-weight: 600; }
 .library h2 { margin: 2rem 0 1rem; font-size: 2rem; }
 .library a { display: block; padding: .5rem 0; }
