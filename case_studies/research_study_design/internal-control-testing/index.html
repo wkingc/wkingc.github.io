@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rethinking the Statistical Design of Internal Control Testing | Wade K. Copeland</title>
+  <meta name="description" content="Wade Copeland examines federal audit sampling guidance and develops decision tables for detecting excessive internal control deviation rates.">
+  <link rel="canonical" href="https://kingcopeland.com/case_studies/research_study_design/internal-control-testing/">
+  <link rel="icon" href="/favicon.png">
+  <script defer src="/js/navigation.js"></script>
+  <link rel="stylesheet" href="/css/consulting.css">
+  <style>
+    .hero { padding: clamp(2.5rem, 6vw, 5rem) 0; }
+    h1 { max-width: 25ch; text-wrap: balance; }
+    .study { max-width: 69ch; padding: 2.5rem 0 4rem; }
+    .lead { font: 1.45rem/1.45 Georgia, serif; margin-top: 0; }
+    h2 { margin-top: 2.5rem; font-size: clamp(1.8rem, 4vw, 2.4rem); }
+    .questions { background: #edf4ee; padding: 1.25rem 1.5rem 1.25rem 2.8rem; font-weight: 600; }
+    li + li { margin-top: .5rem; }
+    li::marker { color: #006554; }
+    .finding { font: 1.6rem/1.35 Georgia, serif; border-left: 4px solid #267968; padding-left: 1.25rem; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: .85rem .7rem; border-bottom: 1px solid #bacac4; }
+    thead { background: #102f32; color: #faf9f3; }
+    tbody th { color: #006554; }
+    tbody tr:nth-child(2) { background: #edf4ee; }
+    .note, footer { font-size: 1rem; color: #405457; }
+    @media (max-width: 540px) {
+      table { font-size: .875rem; line-height: 1.4; }
+      th, td { padding: .65rem .2rem; }
+    }
+    dd { margin: .2rem 0 1rem; }
+    details { margin-top: 1rem; }
+    details[open] { background: #dcebe4; padding: 1rem; border-radius: 5px; }
+    details p:last-child { margin-bottom: 0; }
+    summary { cursor: pointer; color: #006554; font-weight: 600; }
+    footer { border-top: 1px solid #bacac4; margin-top: 2rem; padding-top: 1.25rem; }
+  </style>
+</head>
+<body>
+  <main data-external-links>
+    <header class="hero">
+      <div class="wrap">
+        <p class="label">Research &amp; Study Design · Case Study</p>
+        <h1>Rethinking the Statistical Design of Internal Control Testing</h1>
+      </div>
+    </header>
+    <div class="wrap study">
+      <p class="lead">Can a statistical study designed to establish that an internal control is effective also establish that it is ineffective?</p>
+      <p>In this independent research project, I examined the statistical methodology underlying federal audit sampling guidance and identified a limitation in the conclusions auditors could draw from sample results. I developed an alternative hypothesis-testing framework for determining whether internal control deviation rates exceed established tolerances.</p>
+
+      <h2>The problem</h2>
+      <p>Organizations implement internal controls to prevent errors, fraud, and other undesirable outcomes. An example might be a requirement that a supervisor approve every payment before funds are disbursed.</p>
+      <p>Because examining every transaction is often impractical, auditors use statistical sampling to evaluate how consistently these controls operate.</p>
+      <p>Section 450 of the <a href="https://www.gao.gov/products/gao-25-107705">June 2025 Financial Audit Manual, Volume 1</a>, provides sampling tables that assist auditors in making these evaluations. The U.S. Government Accountability Office and the Council of the Inspectors General on Integrity and Efficiency jointly publish the manual.</p>
+      <p>While examining these tables, I identified an important distinction between two research questions.</p>
+      <ol class="questions">
+        <li>Is there sufficient evidence to conclude that a control is operating effectively?</li>
+        <li>Is there sufficient evidence to conclude that a control is operating ineffectively?</li>
+      </ol>
+      <p>Although these questions may appear interchangeable, they require different statistical hypotheses and decision criteria.</p>
+
+      <h2>Why the distinction matters</h2>
+      <p>Suppose an auditor sets a tolerable deviation rate of 5% and a confidence level of 90%, then randomly selects 45 payments from a large population. Each missing approval counts as a deviation.</p>
+      <p>Under the criteria in Figure 450.1, the auditor must observe zero deviations to support reliance on the control at the specified level.</p>
+      <p>Suppose the auditor discovers one payment without the required approval.</p>
+      <p>The observed deviation rate is approximately 2.2%, well below the established tolerance of 5%. Nevertheless, the sample fails to satisfy the original acceptance criteria.</p>
+      <p>Can the auditor reasonably conclude that the population deviation rate exceeds 5%? The statistical evidence is insufficient to support that conclusion.</p>
+      <p class="finding">Failing to establish that a control is effective does not establish that it is ineffective.</p>
+
+      <h2>My approach</h2>
+      <p>I began by examining the mathematical foundations of the existing sampling methodology. Using exact binomial hypothesis tests, I reproduced the original decision criteria to verify my understanding of the underlying statistical model.</p>
+      <p>I then reformulated the hypotheses to address the alternative research objective of determining whether the population deviation rate exceeds an established tolerance.</p>
+      <p>Using Python, I developed a reproducible algorithm to calculate the corresponding decision criteria across multiple sample sizes and tolerable deviation rates.</p>
+      <p>The results revealed a range of possible outcomes for which neither conclusion could be statistically supported.</p>
+
+      <h2>The results</h2>
+      <p>For the sample of 45 payments, the two tests yield the following decision criteria.</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Deviations</th><th scope="col">Sample rate</th><th scope="col">Conclusion</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">0</th><td>0.0%</td><td>Evidence of a rate below 5%</td></tr>
+          <tr><th scope="row">1–4</th><td>2.2–8.9%</td><td>Inconclusive</td></tr>
+          <tr><th scope="row">5 or more</th><td>≥11.1%</td><td>Evidence of a rate above 5%</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Each directional hypothesis test uses a 10% significance level under an exact binomial model.</p>
+      <p>An auditor would need to observe at least five deviations before concluding that the population deviation rate exceeds 5%.</p>
+      <details>
+        <summary>Why does it take five missing approvals?</summary>
+        <p>Assume independent observations with a common 5% probability of a missing approval. In 45 payments, the probability of finding four or more missing approvals is 18.7%. The probability of finding five or more is 7.3%. Five is the first count that brings this probability below the 10% significance level.</p>
+        <p>In the other direction, the probability of finding zero missing approvals is 9.94%. Each test has its own 10% significance level. These cutoffs do not form a two-sided 90% confidence interval.</p>
+      </details>
+      <p>An auditor may still have sound professional reasons to discontinue reliance on a control after observing a single deviation. However, the statistical evidence supporting a conclusion about the population deviation rate is a separate consideration.</p>
+
+      <h2>Research contributions</h2>
+      <p>This research resulted in several resources designed to make the methodology accessible and reproducible.</p>
+      <ul>
+        <li>A mathematical evaluation of the existing sampling methodology.</li>
+        <li>An alternative hypothesis-testing framework for detecting excessive deviation rates.</li>
+        <li>Alternative statistical decision tables for multiple sampling scenarios.</li>
+        <li>Open-source Python code for reproducing and extending the calculations.</li>
+        <li>A technical publication documenting the methodology and findings.</li>
+      </ul>
+
+      <h2>Broader applications</h2>
+      <p>The statistical principles examined in this project extend well beyond financial auditing. Similar problems arise in manufacturing quality assurance, regulatory compliance, clinical research, and business process evaluation.</p>
+      <p>In each of these settings, the research objective determines the appropriate hypotheses, sampling methodology, sample size, and decision criteria.</p>
+      <p>When working with clients, I begin by understanding the decision they need to make and the evidence required to support it. From there, I design a statistical methodology that accounts for uncertainty, the consequences of incorrect conclusions, and the practical constraints of collecting data.</p>
+      <p>Some of the most consequential statistical decisions happen before the first observation is collected. For an audit like this one, I’d ask how far above 5% the deviation rate would have to rise to warrant action and how often the team wants to detect a problem of that size. Those answers help determine how many payments to review.</p>
+      <footer>
+        <dl>
+          <dt><strong>Methods</strong></dt>
+          <dd>Statistical hypothesis testing, attribute sampling, exact binomial tests, statistical study design, reproducible research.</dd>
+          <dt><strong>Tools</strong></dt>
+          <dd>Python, R, Quarto</dd>
+        </dl>
+        <p><a href="https://kingcopeland.com/fam450-corrected-py/">Read the full technical publication →</a></p>
+        <p><a href="https://github.com/wkingc/fam450-corrected-py/">Explore the source code on GitHub →</a></p>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
