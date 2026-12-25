@@ -2,12 +2,12 @@
   display: block;
   position: relative;
   z-index: 1000;
-  background: #333;
-  color: #f8fafc;
+  background: #102f32;
+  color: #faf9f3;
   font: 500 15px/1.45 system-ui, sans-serif;
   text-align: left;
   text-shadow: none;
-  border-bottom: 1px solid #494b50;
+  border-bottom: 1px solid #345457;
 }
 nav, #links { display: flex; align-items: center; }
 nav {
@@ -31,7 +31,7 @@ button {
   background: transparent;
   border: 1px solid #757980;
 }
-a:hover, button:hover { background: #383e44; }
+a:hover, button:hover { background: #345457; }
 #links [aria-current] { color: #94e5d7; }
 @media (max-width: 980px) {
   nav { flex-wrap: wrap; }
