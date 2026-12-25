@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developing a Python Package for Simulating Improper Payments | Wade K. Copeland</title>
+  <meta name="description" content="Try a sampling experiment with 100,000 synthetic payments and see how Wade Copeland’s open-source Python package helps analysts evaluate estimation methods.">
+  <link rel="canonical" href="https://kingcopeland.com/case_studies/analytical_tools_applications/improper-payments/">
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/css/consulting.css">
+  <link rel="stylesheet" href="/css/case-study.css">
+  <script defer src="/js/navigation.js"></script>
+  <script defer src="sampling.js"></script>
+  <style>
+    code { overflow-wrap: anywhere; }
+    pre { overflow-x: auto; padding: 1rem; background: #102f32; color: #faf9f3; font-size: .92rem; }
+    table, figure, form { font-variant-numeric: tabular-nums; }
+    th, td { text-align: right; }
+    tr > :first-child { text-align: left; }
+    figure { margin: 1.8rem 0; }
+    .plots { background: #edf4ee; padding: 1.25rem; }
+    .plots img { display: block; width: 100%; margin-top: .3rem; }
+    .row, .axis, .controls { display: flex; justify-content: space-between; align-items: center; }
+    .row { font-weight: 600; }
+    .row span { color: #006554; text-align: right; }
+    .axis { font-size: .82rem; color: #405457; }
+    .axis span:nth-child(2) { position: absolute; left: 33.333%; transform: translateX(-50%); }
+    .axis span:nth-child(3) { position: absolute; left: 66.667%; transform: translateX(-50%); }
+    .axis { position: relative; margin-bottom: 1rem; }
+    figcaption { margin-top: .7rem; }
+    .key { color: #963c16; font-weight: 600; }
+    form { background: #102f32; color: #faf9f3; padding: clamp(1rem, 4vw, 2rem); border-radius: 5px; }
+    .controls { flex-wrap: wrap; gap: .75rem; }
+    input, button.button { font: inherit; border-radius: 4px; border: 0; padding: .55rem .85rem; }
+    input { width: 5.5rem; margin-left: .4rem; }
+    button.button { font-weight: 600; cursor: pointer; }
+    output { display: block; border-top: 1px solid #45716f; padding-top: 1rem; margin-top: 1rem; }
+    output strong { color: #93f2d1; }
+    @media (max-width: 540px) {
+      .plots { padding: .75rem; font-size: .9rem; }
+      .row { font-size: clamp(.75rem, 3.75vw, .9rem); }
+      table:first-of-type { font-size: clamp(.75rem, 3.6vw, .875rem); }
+      .axis { font-size: .72rem; }
+      input { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main data-external-links>
+    <header class="hero">
+      <div class="wrap">
+        <p class="label">Analytical Tools &amp; Applications · Case Study</p>
+        <h1>Developing a Python Package for Simulating Improper Payments</h1>
+      </div>
+    </header>
+    <div class="wrap study">
+      <p class="lead">How do you know how close a sample estimate is to the truth when you can’t afford to review every payment?</p>
+      <p>I developed <a href="https://pypi.org/project/improper-payments-dgp/"><code>improper-payments-dgp</code></a>, an open-source Python package that lets analysts practice on a population where they know the answer. They can draw samples, estimate the total amount paid improperly and measure exactly how far each estimate misses the mark.</p>
+      <p><a href="#experiment">Try the sampling experiment ↓</a></p>
+
+      <h2>What makes a payment improper?</h2>
+      <p>Suppose a program pays $100 for a service that qualifies for only $50. Half the payment is improper. If the recipient was ineligible for the entire payment, all $100 might be improper.</p>
+      <p>To capture that distinction, I modeled the amount paid, whether the payment was improper and how much of it was improper. The following five hypothetical payments illustrate the calculation.</p>
+      <table aria-label="Five hypothetical payments">
+        <thead><tr><th scope="col">Payment</th><th scope="col">Potential share</th><th scope="col">Improper?</th><th scope="col">Improper dollars</th></tr></thead>
+        <tbody>
+          <tr><td>$100</td><td>50%</td><td>Yes</td><td>$50</td></tr>
+          <tr><td>$250</td><td>40%</td><td>No</td><td>$0</td></tr>
+          <tr><td>$500</td><td>60%</td><td>Yes</td><td>$300</td></tr>
+          <tr><td>$150</td><td>100%</td><td>Yes</td><td>$150</td></tr>
+          <tr><td>$200</td><td>45%</td><td>No</td><td>$0</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">$1,200</th><td colspan="3"><strong>$500</strong></td></tr></tfoot>
+      </table>
+      <details>
+        <summary>How does the statistical model work?</summary>
+        <p>For payment <i>i</i>, the improper amount is <i>Y<sub>i</sub> = X<sub>i</sub> × B<sub>i</sub> × Z<sub>i</sub></i>.</p>
+        <ul>
+          <li><i>X</i> is the payment amount. A truncated gamma distribution accommodates right-skewed payments within specified limits. My <a href="https://kingcopeland.com/truncated-gamma-rvs-py/">technical presentation on generating truncated gamma variates</a> explains how to simulate these amounts in Python.</li>
+          <li><i>B</i> is the potential improper share, either a fixed value or a draw from a uniform distribution.</li>
+          <li><i>Z</i> is a Bernoulli indicator. It equals one for an improper payment and zero otherwise.</li>
+        </ul>
+        <p>For the $250 payment, multiplying by zero makes the improper amount $0 regardless of the potential share.</p>
+      </details>
+
+      <h2>From a statistical model to a Python package</h2>
+      <p>I wanted analysts to be able to change the characteristics of a financial program without rewriting the simulation. A single function returns a pandas DataFrame with one row per transaction and a column for each of the four quantities.</p>
+      <p>For this example, I generated 100,000 payments between $0 and $1,000 with a target mean of $100 and a coefficient of variation of 50%. Each payment had a 10% chance of being improper. For those payments, the improper share ranged from 40% to 60%.</p>
+      <details>
+        <summary>Generate this population in Python</summary>
+        <p>Install the package version used here.</p>
+        <pre><code>pip install improper-payments-dgp==0.1.9</code></pre>
+        <pre><code>from improper_payments_dgp import improper_payments_dgp
+
+population = improper_payments_dgp(
+    mean_target=100,
+    cv_target=0.50,
+    A=0,
+    B=1000,
+    b=(0.40, 0.60),
+    p_improper=0.10,
+    size=100000,
+    random_state=123
+)
+
+print(population.Y.sum())</code></pre>
+        <p>The random seed makes the population reproducible.</p>
+      </details>
+
+      <h2>Two ways to measure improper payments</h2>
+      <p>Of the 100,000 payments, 9,963 were improper. That’s nearly 10% of transactions, yet only 4.99% of the dollars paid were improper. The difference matters because an error can affect just part of a payment.</p>
+      <table aria-label="Results for the simulated population">
+        <thead><tr><th scope="col">Population characteristic</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Mean payment</th><td>$99.97</td></tr>
+          <tr><th scope="row">Total payments</th><td>$9,996,861.11</td></tr>
+          <tr><th scope="row">Mean improper amount among improper payments</th><td>$50.11</td></tr>
+          <tr><th scope="row">Total improper amount</th><td>$499,295.05</td></tr>
+        </tbody>
+      </table>
+      <details>
+        <summary>Why would we expect about $500,000?</summary>
+        <p>The model generates the payment amount, potential improper share and improper indicator independently. Their expected values multiply, so the expected improper amount per transaction is $100 × 0.50 × 0.10 = $5.</p>
+        <p>Across 100,000 payments, that gives an expected total of $500,000. For evaluating sample estimates, I use the actual total of $499,295.05 in this particular simulated population.</p>
+      </details>
+
+      <h2>How many payments should we examine?</h2>
+      <p>I drew 10,000 simple random samples at each of three sample sizes. Each transaction could appear only once per sample. For each sample, I averaged the improper amounts, including zeros, and multiplied by 100,000 to estimate the population total.</p>
+      <p>For illustration, I counted how often each estimate came within 20% of the known total, roughly $399,436 to $599,154.</p>
+      <figure>
+        <div class="plots">
+          <div class="row">100 payments <span>43.74% within 20%</span></div>
+          <img src="samples-100.svg" alt="Estimates from samples of 100 have the widest spread and a long right tail.">
+          <div class="axis" aria-hidden="true"><span>$0</span><span>$500k</span><span>$1m</span><span>$1.5m</span></div>
+          <div class="row">400 payments <span>76.09% within 20%</span></div>
+          <img src="samples-400.svg" alt="Estimates from samples of 400 cluster more closely around the true total.">
+          <div class="axis" aria-hidden="true"><span>$0</span><span>$500k</span><span>$1m</span><span>$1.5m</span></div>
+          <div class="row">1,600 payments <span>98.09% within 20%</span></div>
+          <img src="samples-1600.svg" alt="Estimates from samples of 1,600 have the narrowest spread.">
+          <div class="axis" aria-hidden="true"><span>$0</span><span>$500k</span><span>$1m</span><span>$1.5m</span></div>
+        </div>
+        <figcaption class="note">Each bar counts estimates in a $25,000 range. All three histograms use the same scales. The <span class="key">orange line</span> marks the known total of $499,295.05.</figcaption>
+      </figure>
+      <p>Increasing the sample from 100 to 400 payments cut the median absolute error from $116,032 to $57,697. Increasing it again to 1,600 reduced that error to $28,193. The trade-off for an audit team is how much additional precision justifies the cost of reviewing more transactions.</p>
+
+      <h2 id="experiment">Try the sampling experiment</h2>
+      <p>Choose how many payments to review in each sample, from 10 to 5,000. Your browser will draw 1,000 fresh samples from the same simulated population. Results will vary from run to run.</p>
+      <form hidden>
+        <div class="controls">
+          <label>Sample size <input name="size" type="number" min="10" max="5000" value="400" required></label>
+          <button type="submit" class="button">Run simulation</button>
+        </div>
+        <output aria-live="polite">Try 400 payments, then double the sample size to see how the error changes.</output>
+      </form>
+      <p id="fallback">If the interactive simulation is unavailable, you can compare the three sample sizes in the charts above.</p>
+      <p class="note">The browser uses JavaScript to sample the improper amounts generated by the Python package. The charts above use a separate, reproducible Python run with sampling seed 42.</p>
+
+      <h2>Testing statistical software</h2>
+      <p class="finding">A program can execute successfully while producing results that are inconsistent with its underlying mathematical assumptions.</p>
+      <p>I wrote automated tests to check the generated distributions, payment limits, improper payment frequency and calculation of each improper amount. I also tested that a fixed seed reproduces a population and that a shared random number generator advances between calls.</p>
+      <p>GitHub Actions runs the tests as the package evolves. I maintain the truncated gamma generator as a separate package so analysts can use it in other simulation studies.</p>
+
+      <h2>Broader applications</h2>
+      <p>An insurance analyst could use the same approach to compare claim sampling plans. A research team could test how often a confidence interval contains the known total when payment errors are rare. A software team could generate test records without using sensitive transaction data.</p>
+      <p>When I build an analytical tool, I start with the decisions its users need to make. Here, turning the statistical model into a reusable function gives analysts time to compare sampling plans and explain the trade-offs to the people funding the review.</p>
+      <footer>
+        <h3>Related Resources</h3>
+        <p><a href="https://pypi.org/project/improper-payments-dgp/">Explore the Python package on PyPI →</a></p>
+        <p><a href="https://kingcopeland.com/improper-payments-dgp-py/">Read the technical tutorial →</a></p>
+        <p><a href="https://github.com/wkingc/improper-payments-dgp-py-package">Explore the source code on GitHub →</a></p>
+        <p><a href="https://pypi.org/project/truncated-gamma-rvs/">Explore the truncated gamma package →</a></p>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
