@@ -23,3 +23,19 @@ details[open] { background: #dcebe4; padding: 1rem; border-radius: 5px; }
 details p:last-child { margin-bottom: 0; }
 summary { cursor: pointer; color: #006554; font-weight: 600; }
 footer { border-top: 1px solid #bacac4; margin-top: 2rem; padding-top: 1.25rem; }
+
+@media (min-width: 1024px) {
+  .study, .study footer {
+    display: grid;
+    grid-template-columns: 30% minmax(0, 1fr);
+    column-gap: 4%;
+    align-items: start;
+  }
+  .study { max-width: none; row-gap: 2.5rem; }
+  .study > h2, .study > .lead { margin: 0; text-wrap: balance; }
+  .study > div > :first-child, .study footer > * { margin-top: 0; }
+  .study > div > :last-child { margin-bottom: 0; }
+  .study footer { grid-column: 1 / -1; margin-top: 0; }
+  .study footer > dl { grid-row: span 2; margin-bottom: 0; }
+  .study footer > p { grid-column: 2; }
+}

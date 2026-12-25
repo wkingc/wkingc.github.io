@@ -45,78 +45,91 @@
     </header>
     <div class="wrap study">
       <p class="lead">How does a computer learn to recognize handwriting when no two people write exactly alike?</p>
-      <p>A seven might have a crossbar. A four might have an open or closed top. Even a small gap in the loop of a nine can make it look like a four.</p>
-      <p>I trained a neural network to recognize handwritten digits and tested it on 10,000 images it had never seen. It read 9,634 correctly. The other 366 raise a practical question for anyone considering automation. How can we tell which predictions need a second look?</p>
+      <div>
+        <p>A seven might have a crossbar. A four might have an open or closed top. Even a small gap in the loop of a nine can make it look like a four.</p>
+        <p>I trained a neural network to recognize handwritten digits and tested it on 10,000 images it had never seen. It read 9,634 correctly. The other 366 raise a practical question for anyone considering automation. How can we tell which predictions need a second look?</p>
+      </div>
 
       <h2>Learning from examples</h2>
-      <p>I used MNIST, a collection of 70,000 grayscale images of handwritten digits. Each image measures 28 × 28 pixels and comes with a label identifying the digit from zero to nine. I used 60,000 images for training and reserved the remaining 10,000 for testing.</p>
-      <p>Instead of writing rules for every variation in handwriting, I used Python, TensorFlow and Keras to build a feedforward neural network. Here’s how it processes one image.</p>
-      <ol class="network" aria-label="Network architecture">
-        <li><strong>784</strong>input pixels</li>
-        <li><strong>512</strong>hidden units</li>
-        <li><strong>10</strong>digit scores</li>
-      </ol>
-      <p>The network reads the brightness of each pixel. Its hidden layer combines those values to detect patterns. The output layer assigns a score to each possible digit, and the digit with the highest score becomes the prediction.</p>
-      <details>
-        <summary>How did the network learn 407,050 parameters?</summary>
-        <p>Each hidden unit has 784 weights and one bias. Each output unit has 512 weights and one bias. Together, that gives (784 + 1) × 512 + (512 + 1) × 10 = 407,050 trainable parameters.</p>
-        <p>I flattened each image into a vector of pixel values. The hidden layer applies a weighted sum, adds a bias and uses a rectified linear unit (ReLU) to set negative values to zero. The output layer uses softmax to produce ten scores that sum to one.</p>
-        <p>During training, sparse categorical cross-entropy penalizes the model when it assigns a low score to the correct digit. Backpropagation computes the partial derivatives of that loss. The RMSprop optimizer uses those derivatives to update the weights and biases. I trained for five passes through the data, called epochs, in batches of up to 128 images.</p>
-      </details>
+      <div>
+        <p>I used MNIST, a collection of 70,000 grayscale images of handwritten digits. Each image measures 28 × 28 pixels and comes with a label identifying the digit from zero to nine. I used 60,000 images for training and reserved the remaining 10,000 for testing.</p>
+        <p>Instead of writing rules for every variation in handwriting, I used Python, TensorFlow and Keras to build a feedforward neural network. Here’s how it processes one image.</p>
+        <ol class="network" aria-label="Network architecture">
+          <li><strong>784</strong>input pixels</li>
+          <li><strong>512</strong>hidden units</li>
+          <li><strong>10</strong>digit scores</li>
+        </ol>
+        <p>The network reads the brightness of each pixel. Its hidden layer combines those values to detect patterns. The output layer assigns a score to each possible digit, and the digit with the highest score becomes the prediction.</p>
+        <details>
+          <summary>How did the network learn 407,050 parameters?</summary>
+          <p>Each hidden unit has 784 weights and one bias. Each output unit has 512 weights and one bias. Together, that gives (784 + 1) × 512 + (512 + 1) × 10 = 407,050 trainable parameters.</p>
+          <p>I flattened each image into a vector of pixel values. The hidden layer applies a weighted sum, adds a bias and uses a rectified linear unit (ReLU) to set negative values to zero. The output layer uses softmax to produce ten scores that sum to one.</p>
+          <p>During training, sparse categorical cross-entropy penalizes the model when it assigns a low score to the correct digit. Backpropagation computes the partial derivatives of that loss. The RMSprop optimizer uses those derivatives to update the weights and biases. I trained for five passes through the data, called epochs, in batches of up to 128 images.</p>
+        </details>
+      </div>
 
       <h2>How well did it read new handwriting?</h2>
-      <p>A model can learn details specific to its training images that don’t help it recognize new ones. To check how well the network generalized, I compared its accuracy on the training and test sets after five epochs.</p>
-      <table aria-label="Results reported on slide 32 of the technical presentation">
-        <thead><tr><th scope="col">Dataset</th><th scope="col">Images</th><th scope="col">Accuracy</th><th scope="col">Error rate</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Training</th><td>60,000</td><td>98.10%</td><td>1.90%</td></tr>
-          <tr><th scope="row">Test</th><td>10,000</td><td>96.34%</td><td>3.66%</td></tr>
-        </tbody>
-      </table>
-      <p class="note">Results from slide 32 of <a href="https://kingcopeland.com/mathematics-of-nn/mathematics_of_nn.pdf#page=32">The Mathematical Intuition of Neural Networks</a>.</p>
-      <p class="finding">Accuracy on unseen images was 96.34%. Relying on training accuracy alone would have overstated performance by 1.76 percentage points.</p>
-
-      <h2>Which digits did the model confuse?</h2>
-      <p>The original presentation reports overall accuracy. To examine individual errors, I repeated the training procedure with a fixed random seed. This separate run correctly classified 9,683 of the 10,000 test images (96.83%). The examples and confusion matrix below come from that run.</p>
-      <p>The most frequent mistake was reading a nine as a four. That happened 32 times. In the opposite direction, the network read a four as a nine only nine times.</p>
-      <figure>
-        <div class="examples">
-          <div><img src="nine-2979.png" width="28" height="28" alt="MNIST test image 2979, labeled 9"><strong>62.2%</strong>score for 4</div>
-          <div><img src="nine-1343.png" width="28" height="28" alt="MNIST test image 1343, labeled 9"><strong>96.1%</strong>score for 4</div>
-          <div><img src="nine-4000.png" width="28" height="28" alt="MNIST test image 4000, labeled 9"><strong>99.9%</strong>score for 4</div>
-        </div>
-        <figcaption class="note">All three images are labeled 9 in MNIST. The percentages show the softmax score the network assigned to its incorrect prediction of 4.</figcaption>
-      </figure>
-      <p>Suppose a team sent every prediction with a score below 90% to a person for review. That rule would catch the first mistake and let the other two through. A high score alone gives no guarantee that a digit is correct.</p>
-      <details>
-        <summary>Explore the confusion matrix for all 10,000 test images</summary>
-        <p>Read across a row to see how the network classified each digit. Green cells count correct predictions. Orange cells highlight errors, with the most frequent error in dark orange.</p>
-        <table class="matrix">
-          <caption>Actual digit (rows) and predicted digit (columns)</caption>
-          <thead><tr><td></td><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead>
+      <div>
+        <p>A model can learn details specific to its training images that don’t help it recognize new ones. To check how well the network generalized, I compared its accuracy on the training and test sets after five epochs.</p>
+        <table aria-label="Results reported on slide 32 of the technical presentation">
+          <thead><tr><th scope="col">Dataset</th><th scope="col">Images</th><th scope="col">Accuracy</th><th scope="col">Error rate</th></tr></thead>
           <tbody>
-            <tr><th scope="row">0</th><td class="correct">968</td><td class="error">1</td><td class="error">1</td><td>0</td><td>0</td><td class="error">3</td><td class="error">1</td><td class="error">2</td><td class="error">2</td><td class="error">2</td></tr>
-            <tr><th scope="row">1</th><td>0</td><td class="correct">1126</td><td class="error">2</td><td class="error">2</td><td>0</td><td class="error">1</td><td class="error">1</td><td class="error">2</td><td class="error">1</td><td>0</td></tr>
-            <tr><th scope="row">2</th><td class="error">5</td><td class="error">1</td><td class="correct">993</td><td class="error">8</td><td class="error">8</td><td class="error">1</td><td class="error">2</td><td class="error">12</td><td class="error">2</td><td>0</td></tr>
-            <tr><th scope="row">3</th><td>0</td><td class="error">1</td><td class="error">6</td><td class="correct">972</td><td>0</td><td class="error">17</td><td>0</td><td class="error">3</td><td class="error">9</td><td class="error">2</td></tr>
-            <tr><th scope="row">4</th><td class="error">2</td><td class="error">1</td><td class="error">5</td><td>0</td><td class="correct">961</td><td>0</td><td class="error">2</td><td>0</td><td class="error">2</td><td class="error">9</td></tr>
-            <tr><th scope="row">5</th><td class="error">2</td><td>0</td><td>0</td><td class="error">12</td><td>0</td><td class="correct">869</td><td class="error">5</td><td>0</td><td class="error">2</td><td class="error">2</td></tr>
-            <tr><th scope="row">6</th><td class="error">6</td><td class="error">4</td><td class="error">1</td><td class="error">1</td><td class="error">9</td><td class="error">8</td><td class="correct">925</td><td>0</td><td class="error">3</td><td class="error">1</td></tr>
-            <tr><th scope="row">7</th><td class="error">1</td><td class="error">1</td><td class="error">6</td><td class="error">4</td><td class="error">2</td><td class="error">2</td><td>0</td><td class="correct">1003</td><td class="error">1</td><td class="error">8</td></tr>
-            <tr><th scope="row">8</th><td class="error">3</td><td>0</td><td class="error">14</td><td class="error">9</td><td class="error">4</td><td class="error">6</td><td class="error">2</td><td class="error">4</td><td class="correct">927</td><td class="error">5</td></tr>
-            <tr><th scope="row">9</th><td class="error">4</td><td class="error">3</td><td class="error">2</td><td class="error">5</td><td class="peak">32</td><td class="error">7</td><td>0</td><td class="error">16</td><td class="error">1</td><td class="correct">939</td></tr>
+            <tr><th scope="row">Training</th><td>60,000</td><td>98.10%</td><td>1.90%</td></tr>
+            <tr><th scope="row">Test</th><td>10,000</td><td>96.34%</td><td>3.66%</td></tr>
           </tbody>
         </table>
-        <p class="note">This run used TensorFlow 2.21.0, Keras 3.16.0 and random seed 42. Starting weights and training order can vary between runs. <a href="evaluate.py" download>Download the Python script for this analysis</a>.</p>
-      </details>
+        <p class="note">Results from slide 32 of <a href="https://kingcopeland.com/mathematics-of-nn/mathematics_of_nn.pdf#page=32">The Mathematical Intuition of Neural Networks</a>.</p>
+        <p class="finding">Accuracy on unseen images was 96.34%. Relying on training accuracy alone would have overstated performance by 1.76 percentage points.</p>
+      </div>
+
+      <h2>Which digits did the model confuse?</h2>
+      <div>
+        <p>The original presentation reports overall accuracy. To examine individual errors, I repeated the training procedure with a fixed random seed. This separate run correctly classified 9,683 of the 10,000 test images (96.83%). The examples and confusion matrix below come from that run.</p>
+        <p>The most frequent mistake was reading a nine as a four. That happened 32 times. In the opposite direction, the network read a four as a nine only nine times.</p>
+        <figure>
+          <div class="examples">
+            <div><img src="nine-2979.png" width="28" height="28" alt="MNIST test image 2979, labeled 9"><strong>62.2%</strong>score for 4</div>
+            <div><img src="nine-1343.png" width="28" height="28" alt="MNIST test image 1343, labeled 9"><strong>96.1%</strong>score for 4</div>
+            <div><img src="nine-4000.png" width="28" height="28" alt="MNIST test image 4000, labeled 9"><strong>99.9%</strong>score for 4</div>
+          </div>
+          <figcaption class="note">All three images are labeled 9 in MNIST. The percentages show the softmax score the network assigned to its incorrect prediction of 4.</figcaption>
+        </figure>
+        <p>Suppose a team sent every prediction with a score below 90% to a person for review. That rule would catch the first mistake and let the other two through. A high score alone gives no guarantee that a digit is correct.</p>
+        <details>
+          <summary>Explore the confusion matrix for all 10,000 test images</summary>
+          <p>Read across a row to see how the network classified each digit. Green cells count correct predictions. Orange cells highlight errors, with the most frequent error in dark orange.</p>
+          <table class="matrix">
+            <caption>Actual digit (rows) and predicted digit (columns)</caption>
+            <thead><tr><td></td><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">0</th><td class="correct">968</td><td class="error">1</td><td class="error">1</td><td>0</td><td>0</td><td class="error">3</td><td class="error">1</td><td class="error">2</td><td class="error">2</td><td class="error">2</td></tr>
+              <tr><th scope="row">1</th><td>0</td><td class="correct">1126</td><td class="error">2</td><td class="error">2</td><td>0</td><td class="error">1</td><td class="error">1</td><td class="error">2</td><td class="error">1</td><td>0</td></tr>
+              <tr><th scope="row">2</th><td class="error">5</td><td class="error">1</td><td class="correct">993</td><td class="error">8</td><td class="error">8</td><td class="error">1</td><td class="error">2</td><td class="error">12</td><td class="error">2</td><td>0</td></tr>
+              <tr><th scope="row">3</th><td>0</td><td class="error">1</td><td class="error">6</td><td class="correct">972</td><td>0</td><td class="error">17</td><td>0</td><td class="error">3</td><td class="error">9</td><td class="error">2</td></tr>
+              <tr><th scope="row">4</th><td class="error">2</td><td class="error">1</td><td class="error">5</td><td>0</td><td class="correct">961</td><td>0</td><td class="error">2</td><td>0</td><td class="error">2</td><td class="error">9</td></tr>
+              <tr><th scope="row">5</th><td class="error">2</td><td>0</td><td>0</td><td class="error">12</td><td>0</td><td class="correct">869</td><td class="error">5</td><td>0</td><td class="error">2</td><td class="error">2</td></tr>
+              <tr><th scope="row">6</th><td class="error">6</td><td class="error">4</td><td class="error">1</td><td class="error">1</td><td class="error">9</td><td class="error">8</td><td class="correct">925</td><td>0</td><td class="error">3</td><td class="error">1</td></tr>
+              <tr><th scope="row">7</th><td class="error">1</td><td class="error">1</td><td class="error">6</td><td class="error">4</td><td class="error">2</td><td class="error">2</td><td>0</td><td class="correct">1003</td><td class="error">1</td><td class="error">8</td></tr>
+              <tr><th scope="row">8</th><td class="error">3</td><td>0</td><td class="error">14</td><td class="error">9</td><td class="error">4</td><td class="error">6</td><td class="error">2</td><td class="error">4</td><td class="correct">927</td><td class="error">5</td></tr>
+              <tr><th scope="row">9</th><td class="error">4</td><td class="error">3</td><td class="error">2</td><td class="error">5</td><td class="peak">32</td><td class="error">7</td><td>0</td><td class="error">16</td><td class="error">1</td><td class="correct">939</td></tr>
+            </tbody>
+          </table>
+          <p class="note">This run used TensorFlow 2.21.0, Keras 3.16.0 and random seed 42. Starting weights and training order can vary between runs. <a href="evaluate.py" download>Download the Python script for this analysis</a>.</p>
+        </details>
+      </div>
 
       <h2>What would 96.34% accuracy mean in practice?</h2>
-      <p>If the original test error rate of 3.66% held for one million handwritten digits, I’d expect about <strong>36,600 incorrect digits</strong>. An error in a postal code could delay a delivery. An error in a payment amount could change how much someone is charged.</p>
-      <p>MNIST contains isolated digits. A scanned form can also contain faint ink, overlapping digits and ruled lines. Before recommending automation, I’d test the full process on representative forms and check how often predictions at each score level are actually correct.</p>
-      <p>For a payment system, I’d also measure errors in complete amounts. Then I’d compare review rules by tracking both how many payments need manual review and how many incorrect amounts still get through.</p>
+      <div>
+        <p>If the original test error rate of 3.66% held for one million handwritten digits, I’d expect about <strong>36,600 incorrect digits</strong>. An error in a postal code could delay a delivery. An error in a payment amount could change how much someone is charged.</p>
+        <p>MNIST contains isolated digits. A scanned form can also contain faint ink, overlapping digits and ruled lines. Before recommending automation, I’d test the full process on representative forms and check how often predictions at each score level are actually correct.</p>
+        <p>For a payment system, I’d also measure errors in complete amounts. Then I’d compare review rules by tracking both how many payments need manual review and how many incorrect amounts still get through.</p>
+      </div>
 
       <h2>Broader applications</h2>
-      <p>The same evaluation questions apply when a manufacturer screens for defects or a service team routes support requests. Which mistakes are most costly? How many cases can people review? Answering those questions helps determine where automation is useful and where human judgment matters most.</p>
+      <div>
+        <p>The same evaluation questions apply when a manufacturer screens for defects or a service team routes support requests. Which mistakes are most costly? How many cases can people review? Answering those questions helps determine where automation is useful and where human judgment matters most.</p>
+      </div>
+
       <footer>
         <h3>Related Resources</h3>
         <p><a href="https://kingcopeland.com/mathematics-of-nn/">View the technical presentation →</a></p>
